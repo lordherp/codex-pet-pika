@@ -1,0 +1,20 @@
+name: Pikachu ESP32-P4 demo checks
+
+on:
+  push:
+    branches:
+      - esp32-p4-demo-57-frame-fallback
+  pull_request:
+    branches:
+      - master
+
+jobs:
+  converter-contract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run converter contract tests
+        run: python -m unittest discover -s tests -v
